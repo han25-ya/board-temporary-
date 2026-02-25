@@ -1,0 +1,71 @@
+<%- include('../includes/head.ejs') %>
+    <link rel="stylesheet" href="/css/post.css">
+</head>
+
+<body>
+    <%- include('../includes/navigation.ejs', {loginUser: loginUser}) %>
+
+    <main>
+        <div class="board">
+            <table class="post-list">
+        <% if (posts.length > 0) { %>
+            <thead>
+                <tr>
+                    <th>번호</th>
+                    <th>날짜</th>
+                    <th>제목</th>
+                    <th>작성자</th>
+                    <th>조회수</th>
+                </tr>
+            </thead>
+                <% for (let post of posts) { %>
+                    <tbody>
+                        <tr onclick="location.href='/posts/detail/<%= post.id %>';" class="post">
+                            <td><%= post.id %></td>
+                            <td><%= post.year %>.<%= post.month %>.<%= post.day %></td>
+                            <td><%= post.title %></a></td>
+                            <td><%= post.writer %></td>
+                            <td><%= post.views %></td>
+                        </tr>
+                    </tbody>    
+                <% } %>
+            </div>
+        <% } else { %>
+            <h1>No Posts Found!</h1>
+        <% } %>
+        </table>
+        </div>
+    </main>
+
+
+
+        <div class="pagination">
+                <% if (hasPreviousPage) { %>
+                    <a href="<%= path %>?page=<%= previousPage %>" class="page-number">&lt;이전</a>
+                <% } %>
+                <% if (currentPage < 3 && currentPage > 0) { %>
+                    <% for (let i = 1; i <= 5; i++) { %>
+                        <% if (i <= lastPage) { %>
+                            <a class="<%= currentPage === i ? 'current-page' : 'page-number' %>" href="<%= path %>?page=<%= i %>">&nbsp;<%= i %>&nbsp;</a>
+                        <% } %>
+                    <% } %>
+                <% } else if(currentPage >= 3 && hasNextPage) { %>
+                     <% for (let i = currentPage - 2; i < currentPage + 3; i++) { %>
+                        <% if (i <= lastPage) { %>
+                            <a class="<%= currentPage === i ? 'current-page' : 'page-number' %>" href="<%= path %>?page=<%= i %>">&nbsp;<%= i %>&nbsp;</a>
+                        <% } %>
+                    <% } %>
+                <% } else if(currentPage > 3 && !hasNextPage) { %>
+                    <% for (let i = lastPage - 4; i <= lastPage; i++) { %>
+                        <% if (i <= lastPage) { %>
+                            <a class="<%= currentPage === i ? 'current-page' : 'page-number' %>" href="<%= path %>?page=<%= i %>">&nbsp;<%= i %>&nbsp;</a>
+                        <% } %>
+                    <% } %>
+                <% } %>
+
+                
+                <% if (hasNextPage) { %>
+                    <a href="<%= path %>?page=<%= nextPage %>" class="page-number">다음&gt;</a>
+                <% } %>
+        </div>
+<%- include('../includes/end.ejs') %>

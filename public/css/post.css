@@ -1,0 +1,63 @@
+.post-form {
+    width: 20rem;
+    max-width: 90%;
+    margin: auto;
+    display: block;
+}
+
+.post-item {
+    width: 20rem;
+    max-width: 95%;
+    margin: 1rem;
+}
+
+.post__title {
+    font-size: 1.2rem;
+    text-align: center;
+}
+
+.post__price {
+    text-align: center;
+    color: #4d4d4d;
+    margin-bottom: 0.5rem;
+}
+
+.post__description {
+    text-align: center;
+}
+
+.post__index {
+    text-align: center;
+    color: #4d4d4d;
+    margin-bottom: 0.5rem;
+}
+
+.board {
+    width: 80%;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Post List styles */
+.post-list {
+    border-collapse: collapse;
+    width: 100%;
+    border: 1px solid #ddd;
+    margin-bottom: 20px;
+}
+
+.post-list th, .post-list td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: center;
+}
+
+
+.post:hover {
+    background-color: #f1f1f1;
+    cursor: pointer;
+}
+
+.post-list th {
+    background-color: #f2f2f2;
+}

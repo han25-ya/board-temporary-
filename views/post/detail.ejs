@@ -1,0 +1,86 @@
+<%- include('../includes/head.ejs') %>
+    </head>
+
+    <body>
+        <%- include('../includes/navigation.ejs', {loginUser: loginUser}) %>
+        <main>
+            <div class="detail-board">
+                <div class="board-header">
+                    <div class="board-title">
+                        <span><%= post.title %></span>
+                    </div>
+                    <div class="board-info">
+                        <div class="board-writer">
+                            <span><%= post.writer %></span>
+                        </div>
+                        <div class="detail-info">
+                            <span>게시일: <%= post.year %>.<%= post.month %>.<%= post.day %>&nbsp;<%= post.time %>&nbsp;</span>
+                            <span>조회수: <%= (post.views + 1) || 0 %></span>
+                        </div>
+                    </div>
+                </div>
+                
+                <% if (post.writer === loginUser) { %>
+                    <form action="/edit-post/<%= post.id %>?edit=true" onclick="location.href='/edit-post/<%= post.id %>?edit=true'" style="display:inline;">
+                        <button type="button">수정</button>
+                    </form>
+
+                    <form action="/delete-post/" method="POST" style="display:inline;">
+                        <input type="hidden" name="postId" value="<%= post.id %>">
+                        <button type="submit">삭제</button>
+                    </form>
+                <% } %>
+                <hr>
+                <p><%= post.content %></p>
+
+                <div class="board-header">
+                    <span>&nbsp;전체 댓글 <%= post.comments.length %>개</span>
+                </div>
+                <div class="board-comments">
+                    <% for (let comment of post.comments) { %>
+                        <div class="comment">
+                            <div class="comment-info">
+                                <span><%= comment.writer %></span>
+                                <% if(loginUser === comment.writer){ %>
+                                <form action="/delete-comment/" method="POST" style="display:inline;">
+                                    <input type="hidden" name="commentId" value="<%= comment.id %>">
+                                    <input type="hidden" name="postId" value="<%= post.id %>">
+                                    <button type="submit">삭제</button>
+                                </form>
+                                <% } %>
+                            </div>
+                            <div class="comment-content">
+                                <span><%= comment.content %></span>
+                            </div>
+                        </div>
+                    <% } %>
+
+                    <% if(loginUser) { %>
+                        <div class="comment">
+                            <div class="comment-info">
+                                <span><%= loginUser %></span>
+                            </div>
+                            <form class="add-comment" action="/posts/detail/<%=post.id%>" method="POST">
+                                
+                                <div class="form-comment">
+                                    <textarea type="text" name="commentWritten" id="commentWritten" rows="3"></textarea>
+                                </div>
+                                <div class="button-section">
+                                    <button class="btn" type="submit" style="float: right;">댓글 작성</button>
+                                </div>
+                                <input type="hidden" value="<%= post.id %>" name="postId">
+                                <input type="hidden" value="<%= post.writer %>" name="userName">
+                                <input type="hidden" value="<%= JSON.stringify(post.comments) %>" name="comment">
+                                <input type="hidden" value="<%= post.year %>" name="year">
+                                <input type="hidden" value="<%= post.month %>" name="month">
+                                <input type="hidden" value="<%= post.day %>" name="day">
+                                <input type="hidden" value="<%= post.time %>" name="time">
+                                <input type="hidden" value="<%= post.views %>" name="views">
+                            </form>
+                        </div>                        
+                    <% } %>                   
+                </div>
+            </div>
+            
+        </main>
+        <%- include('../includes/end.ejs') %>

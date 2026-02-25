@@ -1,0 +1,33 @@
+<%- include('../includes/head.ejs') %>
+    <link rel="stylesheet" href="/css/forms.css">
+    <link rel="stylesheet" href="/css/product.css">
+</head>
+
+<body>
+   <%- include('../includes/navigation.ejs', {loginUser: loginUser}) %>
+
+    <main>
+        <form class="product-form" action="/<% if (editing) { %>edit-post<% } else { %>add-post<% } %>" method="POST">
+            <div class="form-control">
+                <label for="title">Title</label>
+                <input type="text" name="title" id="title" value="<% if (editing) { %><%= post.title %><% } %>">
+            </div>
+            <div class="form-control">
+                <label for="description">Content</label>
+                <textarea name="content" id="content" rows="5"><% if (editing) { %><%= post.content %><% } %></textarea>
+            </div>
+            <% if (editing) { %>
+                <input type="hidden" value="<%= post.id %>" name="postId">
+                <input type="hidden" value="<%= post.writer %>" name="userName">
+                <input type="hidden" value="<%= JSON.stringify(post.comments) %>" name="comment">
+                <input type="hidden" value="<%= post.year %>" name="year">
+                <input type="hidden" value="<%= post.month %>" name="month">
+                <input type="hidden" value="<%= post.day %>" name="day">
+                <input type="hidden" value="<%= post.time %>" name="time">
+                <input type="hidden" value="<%= post.views %>" name="views">
+            <% } %>
+
+            <button class="btn" type="submit"><% if (editing) { %>Update Post<% } else { %>Add Post<% } %></button>
+        </form>
+    </main>
+<%- include('../includes/end.ejs') %>
